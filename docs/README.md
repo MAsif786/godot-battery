@@ -1,6 +1,6 @@
 <div align="center">
 
-![](https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/demo/assets/battery-android.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![](https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/demo/assets/battery-ios.png)
+![](../demo/assets/battery-android.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![](../demo/assets/battery-ios.png)
 
 </div>
 
@@ -14,7 +14,7 @@
 <br>
 
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Godot Battery Plugin
+# <img src="../addon/src/main/icon.png" width="24"> Godot Battery Plugin
 
 A Godot plugin that reads the battery on **Android**: level, whether and how the device is plugged in, voltage and current.
 
@@ -28,7 +28,7 @@ A Godot plugin that reads the battery on **Android**: level, whether and how the
 
 <br>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Table of Contents
+## <img src="../addon/src/main/icon.png" width="20"> Table of Contents
 - [Installation](#installation)
 - [Usage](#usage)
 - [Signals](#signals)
@@ -43,7 +43,7 @@ A Godot plugin that reads the battery on **Android**: level, whether and how the
 
 <a name="installation"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Installation
+## <img src="../addon/src/main/icon.png" width="20"> Installation
 _Before installing this plugin, make sure to uninstall any previous versions of the same plugin._
 
 _If installing both Android and iOS versions of the plugin in the same project, then make sure that both versions use the same addon interface version._
@@ -52,7 +52,7 @@ There are 2 ways to install the `Battery` plugin into your project:
 - Through the Godot Editor's AssetLib
 - Manually by downloading archives from Github
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="18"> Installing via AssetLib
+### <img src="../addon/src/main/icon.png" width="18"> Installing via AssetLib
 Steps:
 - search for and select the `Battery` plugin in Godot Editor
 - click `Download` button
@@ -62,10 +62,10 @@ Steps:
 	- click `Install` button
 - enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
 
-#### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="16"> Installing both Android and iOS versions of the plugin in the same project
+#### <img src="../addon/src/main/icon.png" width="16"> Installing both Android and iOS versions of the plugin in the same project
 When installing via AssetLib, the installer may display a warning that states "_[x number of]_ files conflict with your project and won't be installed." You can ignore this warning since both versions use the same addon code.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="18"> Installing manually
+### <img src="../addon/src/main/icon.png" width="18"> Installing manually
 Steps:
 - download release archive from Github
 - unzip the release archive
@@ -74,7 +74,7 @@ Steps:
 
 <a name="usage"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Usage
+## <img src="../addon/src/main/icon.png" width="20"> Usage
 Add a `Battery` node to your main scene or an autoload.
 
 ```
@@ -88,12 +88,12 @@ func _ready() -> void:
 
 <a name="signals"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Signals
+## <img src="../addon/src/main/icon.png" width="20"> Signals
 - `battery_changed(info: Dictionary)`: after `start_monitoring()`, whenever Android reports a change
 
 <a name="methods"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Methods
+## <img src="../addon/src/main/icon.png" width="20"> Methods
 - `get_battery() -> Dictionary`: empty on platforms without the plugin
 - `start_monitoring()` / `stop_monitoring()`
 
@@ -112,7 +112,7 @@ Notes on behaviour:
 
 <a name="platform-specific-notes"></a>
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Platform-Specific Notes
+## <img src="../addon/src/main/icon.png" width="20"> Platform-Specific Notes
 
 ### Android
 - Download Android export template and enable gradle build from export settings
@@ -131,7 +131,7 @@ Notes on behaviour:
 
 <a name="links"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Links
+# <img src="../addon/src/main/icon.png" width="24"> Links
 
 - [AssetLib Entry Android](https://godotengine.org/asset-library/asset/9999)
 - [AssetLib Entry iOS](https://godotengine.org/asset-library/asset/8888)
@@ -140,7 +140,7 @@ Notes on behaviour:
 
 <a name="all-plugins"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> All Plugins
+# <img src="../addon/src/main/icon.png" width="24"> All Plugins
 
 | ✦ | Plugin | Android | iOS | Latest Release | Downloads | Stars |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -155,13 +155,13 @@ Notes on behaviour:
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-qr/main/addon/src/main/icon.png" width="20"> | [QR](https://github.com/godot-mobile-plugins/godot-qr) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-qr/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-qr?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-qr?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-qr/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-qr/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-qr/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-qr?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-share/main/addon/src/main/icon.png" width="20"> | [Share](https://github.com/godot-mobile-plugins/godot-share) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-share/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-share?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-share?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-share/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-share/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-share/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-share?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-vision/main/addon/src/main/icon.png" width="20"> | [Vision](https://github.com/godot-mobile-plugins/godot-vision) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-vision/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-vision?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-vision?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-vision/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-vision/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-vision/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-vision?style=plastic&label=%20" /></a> |
-| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> | [Battery](https://github.com/godot-mobile-plugins/godot-battery) | ✅ | ✅ | - <!-- <a href="https://github.com/godot-mobile-plugins/godot-battery/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-battery?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-battery?label=%20" hspace="4" /></a> --> | - <!-- <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-battery/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-battery/total?label=total" hspace="4" /></a> --> | <a href="https://github.com/godot-mobile-plugins/godot-battery/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-battery?style=plastic&label=%20" /></a> |
+| <img src="../addon/src/main/icon.png" width="20"> | [Battery](https://github.com/godot-mobile-plugins/godot-battery) | ✅ | ✅ | - <!-- <a href="https://github.com/godot-mobile-plugins/godot-battery/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-battery?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-battery?label=%20" hspace="4" /></a> --> | - <!-- <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-battery/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-battery/total?label=total" hspace="4" /></a> --> | <a href="https://github.com/godot-mobile-plugins/godot-battery/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-battery?style=plastic&label=%20" /></a> |
 
 <br>
 
 <a name="credits"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Credits
+# <img src="../addon/src/main/icon.png" width="24"> Credits
 
 Developed by [MAsif786](https://github.com/MAsif786)
 
@@ -171,7 +171,7 @@ Original repository: [Godot Battery Plugin](https://github.com/godot-mobile-plug
 
 <a name="contributing"></a>
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Contributing
+# <img src="../addon/src/main/icon.png" width="24"> Contributing
 
 Contributions are welcome. Please see the [contributing guide](https://github.com/godot-mobile-plugins/godot-battery?tab=contributing-ov-file) in the repository for details.
 

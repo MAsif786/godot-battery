@@ -1,13 +1,13 @@
 ![Android CI](https://github.com/godot-mobile-plugins/godot-battery/actions/workflows/android-ci.yml/badge.svg)
 ![iOS CI](https://github.com/godot-mobile-plugins/godot-battery/actions/workflows/ios-ci.yml/badge.svg)
 
-# <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="28"> Contributing
+# <img src="../addon/src/main/icon.png" width="28"> Contributing
 
 Thank you for your interest in contributing to the Godot Battery Plugin! This guide will help you understand the project structure, build processes, and development workflows.
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Table of Contents
+## <img src="../addon/src/main/icon.png" width="24"> Table of Contents
 
 - [Project Structure](#-project-structure)
 - [Build System Architecture](#-build-system-architecture)
@@ -24,7 +24,7 @@ Thank you for your interest in contributing to the Godot Battery Plugin! This gu
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Project structure
+## <img src="../addon/src/main/icon.png" width="24"> Project structure
 
 ```text
 .
@@ -140,7 +140,7 @@ Thank you for your interest in contributing to the Godot Battery Plugin! This gu
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Build System Architecture
+## <img src="../addon/src/main/icon.png" width="24"> Build System Architecture
 
 The build system is centred on a **convention plugin** living in `common/build-logic/`. This is an [included build](https://docs.gradle.org/current/userguide/composite_builds.html) whose compiled output is available on the classpath of every module build script that declares `plugins { id("base-conventions") }`.
 
@@ -220,7 +220,7 @@ const SPM_DEPENDENCIES: Array = [ {&"url": "https://github.com/owner/repo", &"ve
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Prerequisites
+## <img src="../addon/src/main/icon.png" width="24"> Prerequisites
 
 ### General Requirements
 - **Git** - For version control
@@ -296,7 +296,7 @@ gem list xcodeproj
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Configuration
+## <img src="../addon/src/main/icon.png" width="24"> Configuration
 
 The build files are static and shared across all GMP plugins. Any plugin-specific build customization is handled through the following configuration files:
 
@@ -332,7 +332,7 @@ The build files are static and shared across all GMP plugins. Any plugin-specifi
         └-- spm_test_dependencies.json     # Optional: SPM dependency configuration (test target only)
 ```
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Common Configuration
+### <img src="../addon/src/main/icon.png" width="20"> Common Configuration
 
 The `common/config/plugin.properties` file contains core plugin settings:
 
@@ -375,7 +375,7 @@ Per-module extra properties and scripts are configured in each module's own `*-b
 - `godotVersion` - Must match your target Godot version
 - `godotReleaseType` - Determines which Godot binary to download
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Build Customization
+### <img src="../addon/src/main/icon.png" width="20"> Build Customization
 
 Plugin-specific build customizations can be configured in the following files.
 
@@ -421,7 +421,7 @@ Plugin-specific build customizations can be configured in the following files.
 
 Each `extra.*` key sets a Gradle extra property on the corresponding module's project. Each `gradle.*` key applies the named Gradle script file to that module via `project.apply(from = …)`. Extra scripts are resolved relative to the repository root.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Local Configuration
+### <img src="../addon/src/main/icon.png" width="20"> Local Configuration
 
 Create `common/local.properties` to configure machine-specific paths. This file is gitignored and must be created locally.
 
@@ -473,7 +473,7 @@ The editor is stored in a `<version>-<releaseType>/<platform>/` subdirectory, so
 
 **Note:** The Godot headers directory must contain a `GODOT_VERSION` file whose content matches the `godotVersion` property in `common/config/godot.properties`. The `downloadGodotHeaders` Gradle task creates this file automatically when it downloads the headers. If the directory already exists but contains a different version, the build will fail with a clear error message - run `./script/build_ios.sh -gG` to remove the old directory and re-download the correct version.
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> iOS Configuration
+### <img src="../addon/src/main/icon.png" width="20"> iOS Configuration
 
 The `ios/config/ios.properties` file contains iOS-specific settings:
 
@@ -558,7 +558,7 @@ If a package is needed only by the XCTest target (e.g. a mocking or test-asserti
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Development Workflow
+## <img src="../addon/src/main/icon.png" width="24"> Development Workflow
 
 ### Initial Setup
 
@@ -613,7 +613,7 @@ If a package is needed only by the XCTest target (e.g. a mocking or test-asserti
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Building
+## <img src="../addon/src/main/icon.png" width="24"> Building
 
 There are three main build scripts located in the `script` directory.
 
@@ -621,7 +621,7 @@ There are three main build scripts located in the `script` directory.
 - `build_android.sh` - build script for Android platform
 - `build_ios.sh` - build script for iOS platform
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Cross-Platform Builds
+### <img src="../addon/src/main/icon.png" width="20"> Cross-Platform Builds
 
 Cross-platform builds with the `build.sh` script.
 
@@ -654,7 +654,7 @@ Cross-platform builds with the `build.sh` script.
 
 ---
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Android Builds
+### <img src="../addon/src/main/icon.png" width="20"> Android Builds
 
 #### Quick Reference
 
@@ -698,7 +698,7 @@ If using Android Studio, make sure to open the root Gradle project from the `com
 
 ---
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> iOS Builds
+### <img src="../addon/src/main/icon.png" width="20"> iOS Builds
 
 #### Quick Reference
 
@@ -809,7 +809,7 @@ The iOS build process involves several steps that are orchestrated automatically
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Code Formatting
+## <img src="../addon/src/main/icon.png" width="24"> Code Formatting
 
 The project enforces consistent formatting across all source languages. Two aggregate tasks are available via the main build script:
 
@@ -846,7 +846,7 @@ Sub-tasks that require external tools (`ktlint`, `shellcheck`, `editorconfig-che
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Testing
+## <img src="../addon/src/main/icon.png" width="24"> Testing
 
 ### Running All Tests
 
@@ -1135,7 +1135,7 @@ Run the demo project on an iOS device or simulator directly from Godot editor or
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Creating Releases
+## <img src="../addon/src/main/icon.png" width="24"> Creating Releases
 
 ### Full Multi-Platform Release
 
@@ -1181,7 +1181,7 @@ This creates:
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> GitHub Actions Workflows
+## <img src="../addon/src/main/icon.png" width="24"> GitHub Actions Workflows
 
 This document describes each GitHub Actions workflow in `.github/workflows/`, covering what it does, when it runs, and which tools it relies on.
 
@@ -1515,9 +1515,9 @@ Several workflows reference local composite actions under `.github/actions/` rat
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Installation
+## <img src="../addon/src/main/icon.png" width="24"> Installation
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Installing to Demo App
+### <img src="../addon/src/main/icon.png" width="20"> Installing to Demo App
 
 ```bash
 # Install both platforms
@@ -1527,7 +1527,7 @@ Several workflows reference local composite actions under `.github/actions/` rat
 ./script/build.sh -d
 ```
 
-### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="20"> Installing to Your Project
+### <img src="../addon/src/main/icon.png" width="20"> Installing to Your Project
 
 ```bash
 # Using install script
@@ -1539,7 +1539,7 @@ Several workflows reference local composite actions under `.github/actions/` rat
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Troubleshooting
+## <img src="../addon/src/main/icon.png" width="24"> Troubleshooting
 
 ### Common Build Issues
 
@@ -1694,7 +1694,7 @@ xcrun simctl list devices available
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Contributing Guidelines
+## <img src="../addon/src/main/icon.png" width="24"> Contributing Guidelines
 
 ### Code Style
 
@@ -1754,7 +1754,7 @@ Include:
 
 ---
 
-## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-battery/main/addon/src/main/icon.png" width="24"> Additional Resources
+## <img src="../addon/src/main/icon.png" width="24"> Additional Resources
 
 - [Godot Engine Documentation](https://docs.godotengine.org/)
 - [Android Developer Documentation](https://developer.android.com/)
