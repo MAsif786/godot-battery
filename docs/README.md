@@ -1,6 +1,6 @@
 <div align="center">
 
-![](../demo/assets/battery-android.png) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ![](../demo/assets/battery-ios.png)
+![](../demo/assets/battery-android.png)
 
 </div>
 
