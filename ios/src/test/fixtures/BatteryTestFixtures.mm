@@ -1,10 +1,10 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
-#import "PluginTemplateTestFixtures.h"
+#import "BatteryTestFixtures.h"
 
-@implementation PluginTemplateTestFixtures
+@implementation BatteryTestFixtures
 
 // -- Generic helpers ---------------------------------------------------------
 

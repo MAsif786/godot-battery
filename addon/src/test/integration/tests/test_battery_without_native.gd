@@ -1,18 +1,18 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
-# Checks how the PluginTemplate node behaves when the mobile (Android/iOS) part of the plugin is
+# Checks how the Battery node behaves when the mobile (Android/iOS) part of the plugin is
 # missing, as on a desktop build: it must report the missing singleton and fail safely.
 extends IntegrationTest
 
-const SINGLETON_NAME: String = "PluginTemplatePlugin"
+const SINGLETON_NAME: String = "BatteryPlugin"
 
-var _node: PluginTemplate
+var _node: Battery
 
 
 func before_each() -> void:
-	_node = PluginTemplate.new()
+	_node = Battery.new()
 
 
 func after_each() -> void:
@@ -31,11 +31,11 @@ func test_ready_reports_missing_singleton() -> void:
 	expect_error("%s singleton not found on this platform!" % SINGLETON_NAME)
 
 
-func test_get_plugin_template_returns_empty_array() -> void:
+func test_get_battery_returns_empty_dictionary() -> void:
 	tree.root.add_child(_node)
 	await wait_frames()
 	expect_error("singleton not found")
-	assert_eq(_node.get_plugin_template(), [])
+	assert_eq(_node.get_battery(), {})
 	expect_error("%s plugin not initialized" % SINGLETON_NAME)
 
 
@@ -47,12 +47,12 @@ func test_application_resumed_retries_singleton_lookup() -> void:
 	expect_error("%s singleton not found on this platform!" % SINGLETON_NAME)
 
 
-func test_template_ready_signal_is_declared() -> void:
-	assert_true(_node.has_signal("template_ready"), "template_ready signal must exist")
+func test_battery_changed_signal_is_declared() -> void:
+	assert_true(_node.has_signal("battery_changed"), "battery_changed signal must exist")
 	var __args: Array = []
 	for __signal in _node.get_signal_list():
-		if __signal.name == "template_ready":
+		if __signal.name == "battery_changed":
 			__args = __signal.args
-	assert_eq(__args.size(), 1, "template_ready must have one argument")
+	assert_eq(__args.size(), 1, "battery_changed must have one argument")
 	if __args.size() == 1:
-		assert_eq(__args[0].type, TYPE_DICTIONARY, "template_ready argument must be a Dictionary")
+		assert_eq(__args[0].type, TYPE_DICTIONARY, "battery_changed argument must be a Dictionary")

@@ -1,13 +1,13 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
 extends Node
 
 var _active_texture_rect: TextureRect
 
-@onready var plugin_template_node: PluginTemplate = $PluginTemplate
-@onready var get_plugin_template_button: Button = %GetButton
+@onready var battery_node: Battery = $Battery
+@onready var get_battery_button: Button = %GetButton
 @onready var _label: RichTextLabel = $CanvasLayer/MainContainer/VBoxContainer/RichTextLabel
 @onready var _android_texture_rect: TextureRect = %AndroidTextureRect
 @onready var _ios_texture_rect: TextureRect = %iOSTextureRect
@@ -20,10 +20,12 @@ func _ready() -> void:
 	else:
 		_ios_texture_rect.hide()
 		_active_texture_rect = _android_texture_rect
+	battery_node.battery_changed.connect(func(info: Dictionary) -> void: _print_to_screen("battery_changed %s" % info))
+	battery_node.start_monitoring()
 
 
 func _on_get_button_pressed() -> void:
-	_print_to_screen("Get button pressed")
+	_print_to_screen(str(battery_node.get_battery()))
 
 
 func _print_to_screen(a_message: String, a_is_error: bool = false) -> void:

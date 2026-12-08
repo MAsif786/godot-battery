@@ -1,21 +1,21 @@
 //
-// © 2026-present https://github.com/<<GitHubUsername>>
+// © 2026-present https://github.com/MAsif786
 //
 
-@testable import plugin_template_plugin
+@testable import battery_plugin
 import XCTest
 
-// MARK: - PluginTemplate Swift Class Tests
+// MARK: - Battery Swift Class Tests
 
-final class PluginTemplateTests: XCTestCase {
+final class BatteryTests: XCTestCase {
 
 	// MARK: - Lifecycle
 
-	var sut: PluginTemplate!
+	var sut: Battery!
 
 	override func setUp() {
 		super.setUp()
-		sut = PluginTemplate()
+		sut = Battery()
 	}
 
 	override func tearDown() {
@@ -26,7 +26,7 @@ final class PluginTemplateTests: XCTestCase {
 	// MARK: - Initialization
 
 	func test_init_sut_isNotNil() {
-		XCTAssertNotNil(sut, "PluginTemplate instance should be created successfully")
+		XCTAssertNotNil(sut, "Battery instance should be created successfully")
 	}
 
 	func test_init_onThisHappened_isNil() {
@@ -37,10 +37,10 @@ final class PluginTemplateTests: XCTestCase {
 	}
 
 	func test_init_multipleInstances_areIndependent() {
-		let second = PluginTemplate()
+		let second = Battery()
 		XCTAssertFalse(
 			sut === second,
-			"Each call to init should produce a distinct PluginTemplate instance"
+			"Each call to init should produce a distinct Battery instance"
 		)
 	}
 
@@ -48,7 +48,7 @@ final class PluginTemplateTests: XCTestCase {
 
 	func test_isActiveKey_value() {
 		XCTAssertEqual(
-			PluginTemplate.isActiveKey,
+			Battery.isActiveKey,
 			"is_active",
 			"isActiveKey must match the Godot-side dictionary key exactly"
 		)
@@ -56,7 +56,7 @@ final class PluginTemplateTests: XCTestCase {
 
 	func test_isActiveKey_isNotEmpty() {
 		XCTAssertFalse(
-			PluginTemplate.isActiveKey.isEmpty,
+			Battery.isActiveKey.isEmpty,
 			"isActiveKey must not be an empty string"
 		)
 	}
@@ -146,15 +146,15 @@ final class PluginTemplateTests: XCTestCase {
 	// MARK: - Objective-C Interoperability
 
 	func test_isNSObject_subclass() {
-		XCTAssertTrue(sut is NSObject, "PluginTemplate must inherit from NSObject for ObjC bridging")
+		XCTAssertTrue(sut is NSObject, "Battery must inherit from NSObject for ObjC bridging")
 	}
 
 	func test_isActiveKey_isObjCAccessible() {
 		// Verify the key survives an NSString round-trip (Obj-C bridge requirement)
-		let nsKey = PluginTemplate.isActiveKey as NSString
+		let nsKey = Battery.isActiveKey as NSString
 		XCTAssertEqual(
 			nsKey as String,
-			PluginTemplate.isActiveKey,
+			Battery.isActiveKey,
 			"isActiveKey must be losslessly bridgeable to NSString"
 		)
 	}
@@ -176,12 +176,12 @@ final class PluginTemplateTests: XCTestCase {
 	}
 }
 
-// MARK: - PluginTemplate Concurrency Tests
+// MARK: - Battery Concurrency Tests
 
-final class PluginTemplateConcurrencyTests: XCTestCase {
+final class BatteryConcurrencyTests: XCTestCase {
 
 	func test_onThisHappened_calledOnMainThread() {
-		let sut = PluginTemplate()
+		let sut = Battery()
 		let expectation = expectation(description: "Callback fires on main thread")
 
 		sut.onThisHappened = { _ in
@@ -197,8 +197,8 @@ final class PluginTemplateConcurrencyTests: XCTestCase {
 	}
 
 	func test_multipleInstances_doNotShareCallbackState() {
-		let first = PluginTemplate()
-		let second = PluginTemplate()
+		let first = Battery()
+		let second = Battery()
 		var firstFired = false
 		var secondFired = false
 

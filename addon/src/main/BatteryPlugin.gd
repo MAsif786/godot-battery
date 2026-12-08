@@ -1,5 +1,5 @@
 #
-# Copyright (c) 2026-present https://github.com/<<GitHubUsername>>
+# Copyright (c) 2026-present https://github.com/MAsif786
 #
 
 @tool
@@ -90,7 +90,8 @@ class IosExportPlugin extends EditorExportPlugin:
 			else:
 				GmpLogger.log_info("Adding %d SPM dependencies." % _spm_dependencies.size())
 				for __spm_dep: SpmDependency in _spm_dependencies:
-					add_apple_embedded_platform_spm_package(__spm_dep.get_url(),
+					# Godot 4.8 only; called by name so this script still loads on 4.7
+					call(&"add_apple_embedded_platform_spm_package", __spm_dep.get_url(),
 							__spm_dep.get_version(),
 							PackedStringArray(__spm_dep.get_products()))
 					GmpLogger.log_info("Added SPM dependency %s" % __spm_dep.format_to_string())
