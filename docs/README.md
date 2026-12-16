@@ -108,7 +108,7 @@ func _ready() -> void:
 Notes on behaviour:
 - `battery_changed` can arrive more than once with the same values, so compare with the last one if that matters.
 - Right after plugging in or out, `voltage_mv` and `current_ma` can lag for a moment before they settle.
-- Tested so far on one Samsung phone (Android 15) with Godot 4.7.2.
+- Targets Godot 4.8. Tested on a device so far only on one Samsung phone (Android 15), with an earlier build made for Godot 4.7.2; a device test of the 4.8 build is still to do.
 
 <a name="platform-specific-notes"></a>
 
